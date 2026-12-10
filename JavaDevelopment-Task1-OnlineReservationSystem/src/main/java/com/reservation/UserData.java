@@ -5,13 +5,29 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
 
+/**
+ * Manages SQLite database connectivity and schema initialization for the Online Reservation System
+ * @author Olinda Neves
+ */
 public class UserData {
+	
+	/**
+     * JDBC connection URL pointing to the local SQLite database file.
+     */
     public static final String USERDATA_URL = "jdbc:sqlite:reservations.db";
 
+    /**
+     * Opens and returns a JDBC connection to the local SQLite database.
+     * @return an active {@link Connection} to {@code reservations.db}
+     * @throws SQLException if a database access error occurs
+     */
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(USERDATA_URL);
     }
 
+    /**
+     * Creates the required database tables if they do not exist and inserts
+     */
     public static void createTable() {
         String userSql = "CREATE TABLE IF NOT EXISTS users ("
                 + " id INTEGER PRIMARY KEY AUTOINCREMENT,"

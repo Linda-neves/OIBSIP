@@ -28,8 +28,16 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 
+/**
+ * Main dashboard interface for booking, viewing, and cancelling train reservations.
+ * @author Olinda Neves
+ */
 public class ReservationForm extends BorderPane {
 
+	/**
+	 * Constructs the main reservation dashboard
+	 * @param primaryStage the primary application stage used to return to the login view on logout
+	 */
     public ReservationForm(Stage primaryStage) {
         setPadding(new Insets(15));
 
@@ -58,6 +66,9 @@ public class ReservationForm extends BorderPane {
         setBottom(bottomBox);
     }
 
+    /**
+     * Builds the ticket booking form, validates passenger and journey inputs, generates a unique PNR, and saves new reservations to the database.
+     */
     private GridPane buildReservePane() {
         GridPane gridPane = new GridPane();
         gridPane.setAlignment(Pos.CENTER);
@@ -202,6 +213,9 @@ public class ReservationForm extends BorderPane {
         return gridPane;
     }
 
+    /**
+     * Builds the reservation history view that queries and displays all booked tickets from the database.
+     */
     private VBox buildViewReservationsPane() {
         VBox box = new VBox(10);
         box.setPadding(new Insets(15));
@@ -245,6 +259,11 @@ public class ReservationForm extends BorderPane {
         return box;
     }
 
+    /**
+     * Looks up the train name associated with a given train number from the database.
+     * @param trainNumber the train number entered by the user
+     * @return the matching train name, or a status message if invalid or not found
+     */
     private String getTrainName(String trainNumber) {
     	if (trainNumber == null || trainNumber.trim().isEmpty()) 
     	{
@@ -269,6 +288,9 @@ public class ReservationForm extends BorderPane {
     		}
         }
     
+    /**
+     * Generates a random 6-character alphanumeric Passenger Name Record (PNR) code.
+     */
     private String generatePNR() {
     	String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     	StringBuilder pnr = new StringBuilder();

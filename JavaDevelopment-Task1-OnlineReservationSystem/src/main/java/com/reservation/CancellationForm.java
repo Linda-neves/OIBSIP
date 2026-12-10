@@ -18,8 +18,16 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 
+/**
+ * Provides a JavaFX user interface component for looking up and cancelling
+ * existing train reservations using a 6-character PNR number.
+ * @author Olinda Neves
+ */
 public class CancellationForm extends VBox {
 
+	/**
+	 * Method to create and setup a cancellation section 
+	 */
     public CancellationForm() {
         setAlignment(Pos.TOP_CENTER);
         setSpacing(10);

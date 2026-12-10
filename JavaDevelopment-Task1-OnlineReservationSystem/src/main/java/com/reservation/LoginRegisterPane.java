@@ -18,10 +18,20 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
+/**
+ * Provides the user authentication and account registration interface for the Online Reservation System.
+ * @author Olinda Neves
+ */
 public class LoginRegisterPane extends GridPane {
 
+	//attribute
     private Label mLabel;
 
+    /**
+     * Constructs either a login form or a user registration form inside a grid layout.
+     * @param primaryStage the main application stage used to transition scenes after login
+     * @param isLogin checks if user exists or not
+     */
     public LoginRegisterPane(Stage primaryStage, boolean isLogin) {
         setAlignment(Pos.CENTER);
         setHgap(10);
@@ -35,6 +45,10 @@ public class LoginRegisterPane extends GridPane {
         }
     }
 
+    /**
+     * Builds the login input controls and configures database credential verification.
+     * @param primaryStage the main application stage to update upon successful login
+     */
     private void buildLoginPane(Stage primaryStage) {
         Label usernameLabel = new Label("Username:");
         TextField usernameField = new TextField();
@@ -84,6 +98,9 @@ public class LoginRegisterPane extends GridPane {
         });
     }
 
+    /**
+     * Builds the registration input controls and configures new user insertion into the database
+     */
     private void buildRegisterPane() {
         Label usernameRLabel = new Label("Username:");
         TextField usernameRField = new TextField();
@@ -143,6 +160,10 @@ public class LoginRegisterPane extends GridPane {
         });
     }
 
+    /**
+     * Displays the tabbed Login and Register window on the given stage.
+     * @param primaryStage the primary stage on which to render the authentication scene
+     */
     public static void show(Stage primaryStage) {
         primaryStage.setTitle("Transport Reservation - Login");
 
