@@ -1,5 +1,3 @@
-
-
 # **Online Reservation System**
 
 
@@ -25,6 +23,18 @@ An Online Reservation System built with JavaFX and SQLite as part of the Oasis I
 • Ticket Cancellation: Searches bookings by PNR, displays full reservation details for verification, and permanently removes confirmed cancellations from the database.
 
 
+
+
+
+### Screenshots
+
+
+
+##### Login \& Registration
+
+##### Book a Reservation
+
+##### View \& Cancel Reservations
 
 
 
@@ -59,6 +69,7 @@ An Online Reservation System built with JavaFX and SQLite as part of the Oasis I
 
 
 
+
 ### How to Run
 
 
@@ -66,6 +77,7 @@ An Online Reservation System built with JavaFX and SQLite as part of the Oasis I
 
 
 #### Option 1: Using Maven (Terminal / VS Code)
+
 
 
 1.Clone the repository:
@@ -105,6 +117,7 @@ mvn javafx:run
 
 
 
+
 ### Default Test Credentials \& Sample Trains
 
 
@@ -134,8 +147,4 @@ On first launch, UserData automatically creates reservations.db and seeds sample
 
 
 • **Olinda Neves** — [GitHub Profile](https://github.com/Linda-neves)
-
-
-
-
 
