@@ -1,0 +1,11 @@
+# Compiled class files and Maven build output
+target/
+*.class
+
+# Eclipse files
+.settings/
+.classpath
+.project
+
+# Local SQLite database (optional: remove line below if you want sample DB on GitHub)
+*.db
