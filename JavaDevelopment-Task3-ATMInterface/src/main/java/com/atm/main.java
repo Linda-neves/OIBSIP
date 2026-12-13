@@ -1,5 +1,9 @@
 package com.atm;
 
+/**
+ * Entry point for the ATM console application.
+ * @author Olinda Neves
+ */
 public class main {
 
 	public static void main(String[] args) 

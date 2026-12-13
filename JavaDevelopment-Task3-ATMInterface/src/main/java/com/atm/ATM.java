@@ -3,18 +3,29 @@ package com.atm;
 import java.util.List;
 import java.util.Scanner;
 
+/**
+ * Handles all user interaction, authentication, and menu navigation for the console-based ATM machine.
+ */
 public class ATM
 {
-	private static int maxAttempts = 3;
-	private Bank bank;
-	private  Scanner scanner;
+	//attributes
+	private static final int maxAttempts = 3;
+	private final Bank bank;
+	private final Scanner scanner;
 	
+	/**
+	 * Constructs a new ATM instance connected to the specified Bank
+	 * @param bank the Bank instance used for account authentication 
+	 */
 	public ATM(Bank bank)
 	{
 		this.bank = bank;
 		this.scanner = new Scanner(System.in);
 	}
 	
+	/**
+	 * Launches the ATM session and enforces login authentication
+	 */
 	public void start()
 	{
 		System.out.println(bank.getBankName() + " ATM");
@@ -32,6 +43,10 @@ public class ATM
         scanner.close();
 	}
 	
+	/**
+	 * Login session 
+	 * @return true if authentication succeeds; false if max attempts are exceeded.
+	 */
 	private Account login()
 	{
 		int attempts = 0;
@@ -63,6 +78,10 @@ public class ATM
 		return null;
 	}
 	
+	/**
+	 * Main ATM menu which loops until user quits
+	 * @param account The user's account
+	 */
 	public void mainMenu(Account account)
 	{
 		boolean running;
@@ -105,6 +124,9 @@ public class ATM
 		
 	}
 	
+	/**
+	 * Retrieves and prints all transactions recorded for the active account
+	 */
 	private void transactionHistory(Account account)
 	{
 		System.out.println("TRANSACTIONS");
@@ -123,6 +145,10 @@ public class ATM
 		}
 	}
 	
+	 /**
+	  * Prompts for a withdrawal amount and processes the withdrawal
+	  * on the active account.
+	  */
 	private void withdraw(Account account)
 	{
 		double amount = readAmount("Enter withdrawal amount: R");
@@ -140,6 +166,9 @@ public class ATM
         }
 	}
 	
+	/**
+	 * Prompts for a deposit amount and adds the funds to the active account.
+	 */
 	private void deposit(Account account)
 	{
 		double amount = readAmount("Enter deposit amount: R");
@@ -152,6 +181,9 @@ public class ATM
         System.out.printf("Deposit successful! New balance: R%.2f%n", account.getBalance());
 	}
 	
+	 /**
+	  * Prompts for a recipient User ID and transfer amount, validates both, and executes the inter-account transfer.
+	  */
 	private void transfer(Account account)
 	{
 		System.out.print("Enter recipient Account ID: ");
@@ -185,6 +217,11 @@ public class ATM
         }
 	}
 	
+	 /**
+     * Reads and validates that user input is a positive numeric value.
+     * @param message Message displayed to the user.
+     * @return Valid positive amount, or -1 if input is invalid or non-positive.
+     */
 	private double readAmount(String message)
 	{
 		System.out.print(message);
